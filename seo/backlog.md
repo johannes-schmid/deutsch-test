@@ -43,7 +43,10 @@ After the deploy: request indexing for each URL in Search Console.
 
 ## Needs Hannes
 
-- **Einbürgerungstest trainer with translations** (page 5 of the research). Not built. Three things block it:
+- **Einbürgerungstest: photos.** `/einbuergerungstest` and `/leben-in-deutschland` are marked reviewed (Hannes, 2026-12-11; answer
+  key 460 of 460 against the BAMF Online-Testcenter) and go live with the next deploy. Open: the decision on the five credited
+  photos and the coats of arms (seo/facts.md).
+- **Einbürgerungstest trainer with translations** (page 5 of the research). German test built, translations not. Was blocked by:
   the open decision which page owns which query (`/einbuergerungstest` vs `/leben-in-deutschland`, CLAUDE.md §4); the
   BAMF catalogue with its image questions has to be imported; and the translations are content generation (Batches API).
   The premise also changed: /uk and /ru are noindex, so translated versions bring no Google traffic today, and

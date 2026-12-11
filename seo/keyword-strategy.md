@@ -58,7 +58,8 @@ match search phrasing in a guide that explains the result levels.
 | `/dtz/modelltest/[n]` | DTZ Modelltest [n] | DTZ Übungstest |
 | `/a2-zu-b1` | DTZ nur A2 | DTZ wiederholen · DTZ wiederholen Kosten · 300 Stunden Wiederholung Integrationskurs · von A2 zu B1 (extended 2026-11-23) |
 | `/b1-einbuergerung` | B1 für Einbürgerung | Sprachnachweis Einbürgerung B1 |
-| `/einbuergerungstest` | Einbürgerungstest online üben | Einbürgerungstest bestehen · 310 Fragen (see the LiD TODO in CLAUDE.md §4) |
+| `/einbuergerungstest` | Einbürgerungstest online üben | Einbürgerungstest bestehen · 310 Fragen · Leben in Deutschland Test üben (owns every practice query; Hannes 2026-12-11) |
+| `/leben-in-deutschland` | Test Leben in Deutschland | Leben in Deutschland Test Ablauf · wie viele Fragen · wie viele Punkte (explainer only; practice goes to `/einbuergerungstest`) |
 | `/blog/einbuergerungstest-ergebnis-wartezeit` | Einbürgerungstest Ergebnis wie lange | Einbürgerungstest Bescheinigung · Einbürgerungstest Ergebnis Wartezeit · BAMF Bearbeitungsstand Einbürgerungstest (added 2026-11-06 from the community scan; the practice page keeps "üben/bestehen") |
 | `/dtz/ergebnis-rechner` | DTZ Ergebnis berechnen | DTZ Rechner · DTZ wie viele Punkte für B1 · DTZ Gesamtergebnis (tool, added 2026-11-23; the explanation stays with `/blog/dtz-bestehen`) |
 | `/telc-b1/punkte-rechner` | telc B1 Punkte Rechner | telc B1 bestanden ab wie viel Punkte · telc B1 Note · telc B1 Teil wiederholen (tool, added 2026-11-23) |

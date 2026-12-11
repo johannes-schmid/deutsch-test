@@ -219,8 +219,8 @@ most likely because most of its content was AI-written. Don't repeat that here.
   into a new post instead of adding a second intent. The `/admin/blog` prompts and the weekly ranking carry the same rules.
 - **One query, one owning page.** Guides and blog posts never target practice-exam keywords.
   Those belong to `/dtz/*`.
-  - **TODO(hannes):** `/einbuergerungstest` and `/leben-in-deutschland` draw on the same BAMF
-    catalogue. Decide which page owns which query before building both.
+  - `/einbuergerungstest` owns every practice query for the BAMF catalogue; `/leben-in-deutschland` only explains
+    that test and links over (Hannes, 2026-12-11).
 - **Official telc / g.a.s.t. DTZ model tests are copyright.** Use them for **format only**:
   length, register, question style, layout. Write every item we ship from scratch.
   The same goes for competitor material in this folder (see §7).
@@ -304,8 +304,8 @@ All audio on `eleven_v4_turbo`. Voice IDs live only in `data/tts-voices.json`; c
                           each test is a ~5-minute taster (TASTER in lib/exam/blueprint.ts), a lead magnet, not a mock
 /b1-einbuergerung         landing: citizenship applicants
 /a2-zu-b1                 landing: stuck at A2
-/einbuergerungstest       free: all 310 BAMF questions incl. Bundesland questions
-/leben-in-deutschland     free civic test practice (see the TODO in §4)
+/einbuergerungstest       free practice test: 33 questions (30 general + 3 of the Bundesland), 60 min, passed with 17 (German only; live since 2026-12-11, answer key checked against the BAMF Online-Testcenter)
+/leben-in-deutschland     explainer for the test "Leben in Deutschland" (15 to pass, 17 counts for Einbürgerung); links to /einbuergerungstest
 /blog/...                 guides (data/blog/<slug>.tsx; drafts 404 outside `next dev`)
 /preise                   pricing: PassBuilder (exam date → plan, summary on Nacht); /dashboard/preise = same offer in the portal
 /impressum · /datenschutz mandatory
@@ -377,6 +377,9 @@ app/(main)/(site)/                   # German text pages on one layout: dtz, pre
 components/design/content-page.tsx   # PageHeader, Prose, Byline (author/date/sources), TestCta, Todo marker
 lib/exam/dtz-result.ts               # ★ DTZ Gesamtergebnis (IntTestV § 10 as amended 01.11.2026: Sprechen B1 + one written area B1 + the third at least A2), tested; used by the calculator
 components/design/result-calculator.tsx · components/pages/tool-page.tsx # the two result calculators and the tool page frame (header, tool, sourced reading card); copy in data/pages/de/{dtz-ergebnis-rechner,telc-b1-punkte-rechner}.tsx
+lib/einbuergerungstest/              # test.ts (33 = 30 + 3, 60 min, pass 17 / LiD 15, drawTest, score; tested) · catalogue.ts (Stand + status: "draft" 404s outside dev, only "reviewed" publishes, adds sitemap + footer link) · copy.ts (runner copy)
+data/einbuergerungstest/{general,laender}.json # the BAMF catalogue (300 + 16 × 10) with our answer key `a`; images in public/images/einbuergerungstest/ (cropped from the BAMF PDF)
+components/einbuergerungstest/runner.tsx # Bundesland picker → 33 questions in the Fokus shell → result with every wrong answer; loads the catalogue on start; copy and routes in data/pages/de/einbuergerungstest.tsx, app/(main)/(site)/{einbuergerungstest,leben-in-deutschland}/
 seo/backlog.md                       # ★ SEO backlog from the research of 2026-11-23: what was built, what is next (pages, tools, landing pages), open decisions
 lib/pricing.ts · seo/facts.md        # the one price source: offers per catalogue, ACTIVE_CATALOGUE, offerById (any catalogue) / sellableOffer (checkout) · every number/legal fact with source + date
 lib/billing/grants.ts                # Grants (skills × exams × simulation), allows(), activeGrants(), parseGrants(); tested

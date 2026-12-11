@@ -5,15 +5,15 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { Menu } from "@base-ui/react/menu"
 import { Check, ChevronDown, Globe, Languages } from "lucide-react"
-import { LOCALE_NAMES, LOCALE_SHORT, basePath, lp, type Locale } from "@/lib/i18n/locale"
+import { LOCALE_NAMES, LOCALE_SHORT, basePath, switchPath, type Locale } from "@/lib/i18n/locale"
 import { cn } from "@/lib/utils"
 
 const LOCALES: Locale[] = ["de", "en", "uk", "ru"]
 
-/** The current page in every locale, with its translated URL. */
+/** The current page in every locale, or the nearest page that exists there (German-only pages have no mirror). */
 function useTargets(): { locale: Locale; href: string }[] {
   const base = basePath(usePathname())
-  return LOCALES.map((l) => ({ locale: l, href: lp(l, base) }))
+  return LOCALES.map((l) => ({ locale: l, href: switchPath(l, base) }))
 }
 
 // Hidden below sm: the pill has no room next to login and the CTA (phones switch in the footer and the landing's language strip).

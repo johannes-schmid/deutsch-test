@@ -5,6 +5,7 @@ import { INDEXED, languages, lp, type SiteLocale } from "@/lib/i18n/locale"
 import { liveSkills } from "@/lib/kurztest/data"
 import { LEGAL_COMPLETE, absUrl } from "@/lib/seo"
 import { livePosts } from "@/lib/blog/posts"
+import { CATALOGUE } from "@/lib/einbuergerungstest/catalogue"
 
 type Entry = MetadataRoute.Sitemap[number]
 type Freq = Entry["changeFrequency"]
@@ -24,6 +25,8 @@ const CHANGED: Record<string, string> = {
   "/dtz/modelltest": "2026-11-06",
   "/dtz/ergebnis-rechner": "2026-11-23",
   "/telc-b1/punkte-rechner": "2026-11-23",
+  "/einbuergerungstest": "2026-12-11",
+  "/leben-in-deutschland": "2026-12-11",
   "/a2-zu-b1": "2026-11-23",
   "/b1-einbuergerung": "2026-10-22",
   "/preise": "2026-10-29",
@@ -62,6 +65,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: absUrl("/dtz/modelltest"), changeFrequency: "monthly", priority: 0.9, lastModified: CHANGED["/dtz/modelltest"] },
     // The result calculators are German only too.
     ...["/dtz/ergebnis-rechner", "/telc-b1/punkte-rechner"].map((p) => ({ url: absUrl(p), changeFrequency: "monthly" as const, priority: 0.8, lastModified: CHANGED[p] })),
+    // German only, and only once the answer key is reviewed (lib/einbuergerungstest/catalogue.ts).
+    ...(CATALOGUE.status === "reviewed" ? [{ url: absUrl("/einbuergerungstest"), changeFrequency: "monthly" as const, priority: 0.9, lastModified: CHANGED["/einbuergerungstest"] }, { url: absUrl("/leben-in-deutschland"), changeFrequency: "yearly" as const, priority: 0.6, lastModified: CHANGED["/leben-in-deutschland"] }] : []),
     ...["/a2-zu-b1", "/b1-einbuergerung", "/preise"].flatMap((p) => everyLocale(p, "monthly", 0.7)),
     // Reviewed posts only; drafts are noindex and 404 outside dev.
     ...(livePosts().length ? everyLocale("/blog", "weekly", 0.6, undefined, livePosts().map((p) => p.reviewed).sort().at(-1)) : []),

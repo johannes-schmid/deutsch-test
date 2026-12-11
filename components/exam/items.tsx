@@ -23,6 +23,19 @@ export function ChoiceItem({ item, label, value, onChange, review }: { item: Cho
   )
 }
 
+/** The picture a question refers to (coats of arms, maps, a photo): contained on paper so line art keeps its white ground. `credit` is the photographer line the source prints. */
+export function ItemFigure({ src, width, height, alt, credit }: { src: string; width: number; height: number; alt: string; credit?: string }) {
+  return (
+    <figure className="flex flex-col gap-1.5">
+      <div className="overflow-hidden rounded-2xl border border-v-line bg-white p-2">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={src} width={width} height={height} alt={alt} decoding="async" className="mx-auto h-auto max-h-[46vh] w-auto max-w-full" />
+      </div>
+      {credit ? <figcaption className="text-[12.5px] text-v-muted">{credit}</figcaption> : null}
+    </figure>
+  )
+}
+
 export function TrueFalseItem({ item, label, value, onChange, review }: { item: TrueFalseData; label?: string; value: TrueFalse | null; onChange?: (v: TrueFalse) => void; review?: { correct: TrueFalse } }) {
   const t = useExamCopy()
   return (

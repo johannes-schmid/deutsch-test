@@ -1,0 +1,51 @@
+import { GENERAL_PER_TEST, LAND_PER_TEST, MINUTES, PASS_LID, PASS_MARK, TOTAL } from "./test"
+
+/** Runner copy for /einbuergerungstest. German only, like the page. */
+export const COPY = {
+  label: "Einbürgerungstest",
+  intro: {
+    title: "Dein Test",
+    text: `${TOTAL} Fragen wie im echten Test: ${GENERAL_PER_TEST} allgemeine Fragen und ${LAND_PER_TEST} Fragen zu deinem Bundesland.`,
+    land: "Dein Bundesland",
+    facts: [
+      { value: String(TOTAL), label: "Fragen" },
+      { value: String(MINUTES), label: "Minuten" },
+      { value: String(PASS_MARK), label: "richtig zum Bestehen" },
+    ],
+    start: "Test starten",
+    loading: "Fragen werden geladen …",
+    error: "Die Fragen konnten nicht geladen werden. Prüf deine Verbindung und versuch es noch einmal.",
+    note: "Ohne Anmeldung. Bei jedem Start bekommst du andere Fragen.",
+  },
+  run: {
+    general: "Allgemein",
+    progress: "Fortschritt im Einbürgerungstest",
+    overview: "Alle Fragen",
+    back: "Zurück",
+    next: "Weiter",
+    finish: "Abgeben",
+    question: (i: number) => `Frage ${i} von ${TOTAL}`,
+    landLabel: (name: string) => `Bundesland ${name}`,
+    imageAlt: (i: number) => `Bild zu Frage ${i}`,
+    finishConfirm: { title: "Trotzdem abgeben?", text: (open: number) => `Noch ${open === 1 ? "1 Frage ist" : `${open} Fragen sind`} offen. Offene Fragen zählen als falsch.`, confirm: "Abgeben", cancel: "Weitermachen" },
+    exitConfirm: { title: "Test beenden?", text: "Deine Antworten gehen verloren.", confirm: "Beenden", cancel: "Weitermachen" },
+    timeUp: { title: "Die Zeit ist um.", text: "Dein Test wird jetzt ausgewertet.", confirm: "Zum Ergebnis" },
+  },
+  result: {
+    eyebrow: (correct: number) => `Dein Ergebnis · ${correct} von ${TOTAL} richtig`,
+    ring: "richtig",
+    passed: "Bestanden.",
+    failed: "Noch nicht bestanden.",
+    passedLead: `Du brauchst ${PASS_MARK} richtige Antworten. Das hast du geschafft.`,
+    failedLead: (missing: number) => `Du brauchst ${PASS_MARK} richtige Antworten. Dir ${missing === 1 ? "fehlt noch 1 richtige Antwort" : `fehlen noch ${missing} richtige Antworten`}.`,
+    lid: `Für den Test „Leben in Deutschland“ im Integrationskurs reichen ${PASS_LID} richtige Antworten.`,
+    time: (minutes: number) => `Du hast ${minutes < 1 ? "weniger als 1 Minute" : minutes === 1 ? "1 Minute" : `${minutes} Minuten`} gebraucht. Im Test hast du ${MINUTES} Minuten.`,
+    note: "Das ist ein Übungsergebnis, kein offizielles Ergebnis.",
+    again: "Neuer Test",
+    close: "Zurück zur Seite",
+    wrongTitle: (n: number) => (n === 1 ? "1 Frage zum Wiederholen" : `${n} Fragen zum Wiederholen`),
+    wrongLead: "Die richtige Antwort ist markiert.",
+    allRight: "Alle Fragen richtig. Stark.",
+    open: "Nicht beantwortet",
+  },
+}

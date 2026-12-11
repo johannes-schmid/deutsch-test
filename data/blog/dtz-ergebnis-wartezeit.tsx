@@ -154,5 +154,5 @@ export const dtzErgebnisWartezeit: BlogPost = {
   ],
   sources: [GAST_FAQ, LEITFADEN, INTV17, INTTESTV11],
   cta: { title: "Nutz die Wartezeit.", text: "Mach den Gratis-Test für einen Teil vom DTZ. Du siehst sofort, wo du stehst.", href: "/gratis-test/dtz", button: "Gratis Test starten" },
-  related: ["dtz-bestehen", "dtz-neue-regel-b1"],
+  related: ["dtz-bestehen", "dtz-neue-regel-b1", "einbuergerungstest-ergebnis-wartezeit"],
 }

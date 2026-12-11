@@ -186,5 +186,5 @@ export const einbuergerungstestErgebnisWartezeit: BlogPost = {
   ],
   sources: [BAMF, PO, EINBTESTV, SERVICE, VHS],
   cta: { title: "Brauchst du noch den Sprachnachweis B1?", text: "Für die Einbürgerung brauchst du neben dem Test auch Deutsch auf B1. Mach den Gratis-Test und sieh, wo du stehst.", href: "/gratis-test/dtz", button: "Gratis Test starten" },
-  related: ["b1-pruefung", "dtz-bestehen"],
+  related: ["b1-pruefung", "dtz-bestehen", "dtz-ergebnis-wartezeit"],
 }

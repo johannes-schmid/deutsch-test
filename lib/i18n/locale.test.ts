@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest"
-import { basePath, languages, localeOf, lp } from "./locale"
+import { basePath, hasMirror, languages, localeOf, lp, switchPath } from "./locale"
+import { POSTS, POSTS_BY } from "@/lib/blog/posts"
 import { SLUGS, legacyRedirects } from "./slugs"
 
 describe("lp / basePath", () => {
@@ -42,5 +43,26 @@ describe("legacyRedirects", () => {
     expect(r).toContainEqual({ source: "/uk/gratis-test/:exam/lesen", destination: "/uk/bezkoshtovnyi-test/:exam/chytannia", permanent: true })
     expect(r).toContainEqual({ source: "/ru/preise", destination: "/ru/tseny", permanent: true })
     expect(r.some((x) => x.source.startsWith("/en"))).toBe(false)
+  })
+})
+
+describe("pages without a mirror", () => {
+  it("sends language links to a page that exists", () => {
+    expect(switchPath("en", "/dtz/modelltest")).toBe("/en")
+    expect(switchPath("ru", "/agb")).toBe("/ru")
+    expect(switchPath("en", "/blog/dtz-neue-regel-b1")).toBe("/en/blog")
+    expect(switchPath("en", "/blog/dtz-pruefung")).toBe("/en/blog/dtz-exam")
+    expect(switchPath("uk", "/preise")).toBe("/uk/tsiny")
+    expect(switchPath("de", "/dtz/modelltest")).toBe("/dtz/modelltest")
+  })
+
+  it("leaves a missing translation out of hreflang", () => {
+    expect(languages("/blog/dtz-neue-regel-b1")).toEqual({ de: "/blog/dtz-neue-regel-b1", "x-default": "/blog/dtz-neue-regel-b1" })
+    expect(languages("/blog/dtz-pruefung").en).toBe("/en/blog/dtz-exam")
+  })
+
+  it("agrees with the blog registry on which posts are translated", () => {
+    for (const l of ["en", "uk", "ru"] as const)
+      for (const p of POSTS) expect(hasMirror(l, `/blog/${p.slug}`), `${l} ${p.slug}`).toBe(POSTS_BY[l].some((x) => x.slug === p.slug))
   })
 })

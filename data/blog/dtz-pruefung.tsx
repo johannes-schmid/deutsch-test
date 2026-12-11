@@ -154,5 +154,5 @@ export const dtzPruefung: BlogPost = {
   faq: [],
   sources: [G1, G2, G3, INTTESTV3, INTV],
   cta: { title: "Wie weit bist du von B1?", text: "Mach einen Teil vom DTZ als Gratis-Test. Ohne Anmeldung, mit Ergebnis wie in der Prüfung.", href: "/gratis-test/dtz", button: "Gratis Test starten" },
-  related: ["dtz-bestehen", "b1-brief-schreiben"],
+  related: ["dtz-bestehen", "b1-brief-schreiben", "dtz-ergebnis-wartezeit"],
 }

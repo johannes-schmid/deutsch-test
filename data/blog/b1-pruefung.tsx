@@ -314,5 +314,5 @@ export const b1Pruefung: BlogPost = {
   ],
   sources: [G1, G3, TELC, GOETHE, OESD, INTV, STAG, BAMF, GER],
   cta: { title: "Welche Prüfung machst du?", text: "Mach einen Gratis-Test im Format deiner Prüfung. Du siehst sofort, wo du stehst.", href: "/gratis-test", button: "Gratis Test starten" },
-  related: ["dtz-bestehen", "b1-brief-schreiben"],
+  related: ["dtz-bestehen", "b1-brief-schreiben", "telc-b1-ergebnis-wartezeit"],
 }

@@ -8,7 +8,7 @@ import { ExamMark } from "@/components/design/variants/nachtzug-icons"
 import { LeuchteLoader, LoadingVeil } from "@/components/design/leuchte-loader"
 import { EXAMS, EXAM_IDS } from "@/lib/exams"
 import {
-  ChoiceItem, ConfirmSheet, ExamAudio, HalfwayStop, ExamButton, ExamInstructions, ExamShell, ExamTrack, useExamTrack, ExamStage, FeedbackSheet, GapItem, MatchItem, PartIntro, PictureItem,
+  ChoiceItem, ConfirmSheet, ExamAudio, HalfwayStop, ExamButton, ExamInstructions, ExamShell, ExamTrack, useExamTrack, ExamStage, FeedbackSheet, GapItem, ItemFigure, MatchItem, PartIntro, PictureItem,
   ReadingLayout, ReadingText, SpeakingTask, SpeakingSheet, SheetPeek, SpeakingPrep, NotesPeek, MicCheck, TrueFalseItem, WritingTask, type ShellSection,
   AdBoard, ArticleText, HeadlineMatch, WordPoolGap, PhotoNumberGrid, TickGrid, MatchTask, MarkBoxes, TopicCard, SceneChoice, PlanningSheet,
 } from "@/components/exam"
@@ -202,6 +202,7 @@ export function ExamGallery() {
           <div className="flex flex-col gap-3">
             <Panel><TrueFalseItem item={HOEREN_TF} label="Richtig oder falsch" value={tf} onChange={setTf} /></Panel>
             <Panel><PictureItem item={PICTURE} label="Bilder" value={pic} onChange={setPic} /></Panel>
+            <Panel><ItemFigure src="/images/einbuergerungstest/allgemein-226.webp" width={880} height={169} alt="Vier Flaggen" credit="Bild zur Frage (Einbürgerungstest)" /></Panel>
           </div>
           <Panel className="lg:col-span-2"><MatchItem data={MATCH} value={match} onChange={(n, k) => setMatch((m) => ({ ...m, [n]: k }))} /></Panel>
           <Panel className="lg:col-span-2"><GapItem data={GAP} value={gap} onChange={(n, v) => setGap((m) => ({ ...m, [n]: v }))} /></Panel>

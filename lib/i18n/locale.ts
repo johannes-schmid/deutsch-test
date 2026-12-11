@@ -1,7 +1,7 @@
 // Locales. German is the site; English, Ukrainian and Russian mirror every public page under /en, /uk and /ru
 // with translated slugs (./slugs.ts). Exam content stays German in every locale.
 
-import { fromSlug, toSlug } from "./slugs"
+import { SLUGS, fromSlug, toSlug } from "./slugs"
 
 export type Locale = "de" | "en" | "uk" | "ru"
 /** Locales with the whole public site (all of them since 2026-11-16). */
@@ -43,6 +43,24 @@ export function basePath(path: string): string {
   return `/${segs.slice(1).map((s) => fromSlug(l, s)).join("/")}${rest}`
 }
 
+/** German pages without a translated mirror: the binding legal texts, the DTZ product page, the calculators and the Einbürgerungstest pages. */
+const GERMAN_ONLY = ["/einbuergerungstest", "/leben-in-deutschland", "/dtz/modelltest", "/dtz/ergebnis-rechner", "/telc-b1/punkte-rechner", "/impressum", "/datenschutz", "/agb", "/widerruf"]
+
+/** Whether the German `path` exists in `l`. A blog post exists once it has a translated slug (./slugs.ts). */
+export function hasMirror(l: Locale, path: string): boolean {
+  if (!isTranslated(l)) return true
+  const [p] = split(path)
+  if (GERMAN_ONLY.includes(p)) return false
+  const post = p.match(/^\/blog\/([^/]+)$/)?.[1]
+  return !post || post in SLUGS[l].posts
+}
+
+/** Where a language link sends the visitor: the same page in `l`, or the nearest one that exists there. */
+export function switchPath(l: Locale, path: string): string {
+  if (hasMirror(l, path)) return lp(l, path)
+  return lp(l, split(path)[0].startsWith("/blog/") ? "/blog" : "/")
+}
+
 /** The locale a path belongs to. */
 export const localeOf = (path: string): Locale => {
   const first = path.split("/")[1]
@@ -54,9 +72,9 @@ export const LOCALE_SHORT: Record<Locale, string> = { de: "DE", en: "EN", uk: "U
 export const OG_LOCALE: Record<Locale, string> = { de: "de_DE", en: "en_IE", uk: "uk_UA", ru: "ru_RU" }
 export const NUMBER_LOCALE: Record<Locale, string> = { de: "de-DE", en: "en-IE", uk: "uk-UA", ru: "ru-RU" }
 
-/** hreflang map for a page that exists in every indexed locale. Noindexed locales stay out (Google ignores them anyway). */
+/** hreflang map for a page: the indexed locales it exists in. Noindexed locales stay out (Google ignores them anyway). */
 export function languages(path: string) {
-  return { ...Object.fromEntries(INDEXED.map((l) => [l, lp(l, path)])), "x-default": path } as Record<string, string>
+  return { ...Object.fromEntries(INDEXED.filter((l) => hasMirror(l, path)).map((l) => [l, lp(l, path)])), "x-default": path } as Record<string, string>
 }
 
 /** `alternates` for a page's metadata: canonical in its own locale, hreflang to the indexed ones. /ru and /uk get noindex from their layout.tsx + an X-Robots-Tag. */
